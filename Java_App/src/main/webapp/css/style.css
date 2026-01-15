@@ -1,0 +1,250 @@
+/* =========================================
+   STYLE.CSS - FINAL FIXED VERSION
+   ========================================= */
+
+/* --- ANIMATII --- */
+@keyframes softEntry {
+    0% { opacity: 0; transform: translateY(15px) scale(0.99); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(25, 135, 84, 0); } 100% { box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); } }
+@keyframes pulse-blue { 0% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(13, 110, 253, 0); } 100% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); } }
+@keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); } }
+
+/* --- BASE STYLES --- */
+html {
+    background-color: #f4f6f9;
+    height: 100%;
+}
+html.dark-mode {
+    background-color: #121212;
+}
+
+body { 
+    background-color: transparent;
+    color: #212529;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    overflow-x: hidden;
+    min-height: 100%;
+    transition: color 0.3s ease; 
+}
+
+.container, .hero-container, .form-container-center {
+    animation: softEntry 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* --- NAVBAR --- */
+.navbar-custom { 
+    background: linear-gradient(to right, #1e293b, #0f172a); 
+    padding-top: 18px; 
+    padding-bottom: 18px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+}
+.navbar-brand { font-weight: 700; font-size: 1.3rem; color: #ffffff !important; letter-spacing: 1px; text-transform: uppercase; }
+.nav-link { color: rgba(255, 255, 255, 0.65) !important; font-size: 0.95rem; margin-left: 20px; transition: 0.3s; border-radius: 5px; padding: 8px 16px !important; }
+.nav-link:hover { color: #fff !important; background: rgba(255, 255, 255, 0.1); }
+.nav-link.active { color: #fff !important; background: rgba(255, 255, 255, 0.15); font-weight: 600; }
+
+/* --- CARDS & COMPONENTS --- */
+.main-card { 
+    border: none; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+    background-color: #fff;
+    transition: transform 0.3s, box-shadow 0.3s; 
+}
+
+.dash-card { 
+    border: none; 
+    border-radius: 15px; 
+    background: #fff; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    overflow: hidden; 
+    position: relative; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
+    height: 100%; 
+    text-decoration: none; 
+    display: block; 
+}
+.dash-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+.card-body { padding: 30px; position: relative; z-index: 2; }
+.card-title { font-weight: 700; color: #333; font-size: 1.2rem; }
+.card-count { font-size: 2.5rem; font-weight: 800; margin: 10px 0; color: #2c3e50; }
+.card-desc { color: #95a5a6; font-size: 0.9rem; }
+.go-icon { position: absolute; bottom: 30px; right: 30px; opacity: 0; transition: 0.3s; color: #ccc; }
+.dash-card:hover .go-icon { opacity: 1; transform: translateX(5px); }
+
+/* Icons - General Style */
+.icon-box { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; }
+.card-blue .icon-box { background: rgba(13, 110, 253, 0.1); color: #0d6efd; }
+.card-green .icon-box { background: rgba(25, 135, 84, 0.1); color: #198754; }
+.card-purple .icon-box { background: rgba(111, 66, 193, 0.1); color: #6f42c1; }
+.avatar-circle { width: 35px; height: 35px; background-color: #e9ecef; color: #6c757d; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; margin-right: 10px; }
+.icon-square { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.2rem; margin-right: 15px; }
+
+/* Buttons & Forms */
+.btn { transition: all 0.3s; position: relative; z-index: 1; }
+.btn:hover { transform: translateY(-3px); }
+.btn-round { border-radius: 50px; }
+.btn-success:hover { background-color: #198754; animation: pulse-green 1.5s infinite; }
+.btn-primary:hover { background-color: #0d6efd; animation: pulse-blue 1.5s infinite; }
+.btn-danger:hover { background-color: #dc3545; animation: pulse-red 1.5s infinite; }
+.btn-soft-primary { background-color: rgba(13, 110, 253, 0.1); color: #0d6efd; border: none; font-weight: 600; transition: all 0.3s; }
+.btn-soft-primary:hover { background-color: #0d6efd; color: #fff; transform: translateY(-2px); }
+
+.form-container-center { min-height: calc(100vh - 80px); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.form-card { max-width: 550px; width: 100%; border: none; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow: hidden; background-color: #fff; transition: transform 0.3s, box-shadow 0.3s; }
+.form-header { padding: 20px; text-align: center; color: white; }
+.header-blue { background: linear-gradient(135deg, #0d6efd, #0a58ca); }
+.header-orange { background: linear-gradient(135deg, #fd7e14, #d63384); }
+.header-green { background: linear-gradient(135deg, #198754, #20c997); }
+.header-purple { background: linear-gradient(135deg, #6610f2, #6f42c1); }
+.form-check-input { cursor: pointer; transform: scale(1.2); }
+
+/* --- INDEX SPECIFICS --- */
+.hero-container { margin-top: 120px; margin-bottom: 50px; text-align: center; }
+.welcome-title { font-size: 3.5rem; font-weight: 800; color: #2c3e50; margin-bottom: 15px; letter-spacing: -1px; }
+.welcome-subtitle { font-size: 1.3rem; color: #6c757d; font-weight: 400; max-width: 600px; margin: 0 auto; }
+
+/* =========================================
+   DARK MODE CONFIGURATION 
+   ========================================= */
+
+html.dark-mode body { color: #e0e0e0; }
+html.dark-mode .welcome-title { color: #fff !important; }
+html.dark-mode .welcome-subtitle { color: #aaa !important; }
+
+.dark-mode .main-card, 
+.dark-mode .dash-card,
+.dark-mode .form-card { 
+    background-color: #1e1e1e; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4); 
+}
+
+.dark-mode .card-title { color: #e0e0e0; }
+.dark-mode .card-count { color: #fff; }
+.dark-mode .card-desc { color: #aaa; }
+.dark-mode .text-dark { color: #e0e0e0 !important; } 
+.dark-mode .text-muted { color: #a0a0a0 !important; }
+
+/* Dashboard Cards in Dark Mode */
+.dark-mode .card-blue .icon-box { background: rgba(13, 110, 253, 0.2); }
+.dark-mode .card-green .icon-box { background: rgba(25, 135, 84, 0.2); }
+.dark-mode .card-purple .icon-box { background: rgba(111, 66, 193, 0.2); }
+.dark-mode .avatar-circle { background-color: #333; color: #aaa; }
+
+/* --- AICI AM SCOS REGULA "BADARANA" SI AM PUS UNA CORECTA --- */
+/* Daca iconita NU are clasa text-primary (e generica), o facem gri */
+html.dark-mode .icon-square:not(.text-primary) { 
+    background-color: #2b2b2b; 
+    color: #a0a0a0; 
+}
+/* Daca iconita ARE clasa text-primary, o facem ALBASTRA */
+html.dark-mode .icon-square.text-primary {
+    background-color: rgba(13, 110, 253, 0.2) !important;
+    color: #3d8bfd !important;
+    border: 1px solid rgba(13, 110, 253, 0.3);
+}
+
+/* Tables in Dark Mode */
+.dark-mode .table { --bs-table-bg: transparent; --bs-table-color: #e0e0e0; color: #e0e0e0 !important; border-color: #333; }
+.dark-mode .table-light th { background-color: #2d2d2d !important; color: #fff !important; border-color: #444; }
+.dark-mode .table td { background-color: transparent !important; border-color: #333; color: #e0e0e0; }
+.dark-mode .table-hover tbody tr:hover td { background-color: #333 !important; color: #fff !important; }
+
+/* Inputs in Dark Mode */
+.dark-mode .form-control, .dark-mode .form-select { background-color: #2b2b2b; border-color: #444; color: #e0e0e0; }
+.dark-mode .form-control:focus, .dark-mode .form-select:focus { background-color: #333; border-color: #0d6efd; color: #fff; box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); }
+.dark-mode textarea.form-control { background-color: #2b2b2b; color: #e0e0e0; }
+.dark-mode .form-control:disabled { background-color: #383838 !important; color: #aaa !important; }
+.dark-mode .form-floating > label::after { background-color: #2b2b2b !important; color: #e0e0e0 !important; }
+.dark-mode .form-floating > label { color: #b0b0b0 !important; }
+.dark-mode .form-floating > .form-control:focus ~ label { color: #0d6efd !important; opacity: 1; }
+
+/* Badges in Dark Mode */
+.dark-mode .badge.bg-light { background-color: #333 !important; color: #fff !important; border: 1px solid #555 !important; }
+.dark-mode .badge.bg-secondary { background-color: #444 !important; color: #ddd !important; }
+.dark-mode .badge.bg-warning { background-color: #ffc107 !important; color: rgb(0, 0, 0) !important; border: none !important; }
+.dark-mode .badge.bg-info { background-color: #0dcaf0 !important; color: #000000 !important; }
+
+/* --- TOGGLE TRANSITION --- */
+.transition-active, .transition-active body, .transition-active .navbar-custom, .transition-active .main-card, .transition-active .dash-card, .transition-active .form-card, .transition-active .form-control, .transition-active .table, .transition-active td, .transition-active th, .transition-active .icon-box, .transition-active .avatar-circle {
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease !important;
+}
+
+/* --- ROW HIGHLIGHT --- */
+tr:has(input[name="selectedIds"]:checked) {
+    background-color: rgba(13, 110, 253, 0.1) !important;
+    transition: background-color 0.2s ease;
+}
+html.dark-mode tr:has(input[name="selectedIds"]:checked) {
+    background-color: rgba(13, 110, 253, 0.25) !important;
+}
+tr:has(input[name="selectedIds"]:checked):hover td {
+    background-color: rgba(13, 110, 253, 0.15) !important;
+}
+html.dark-mode tr:has(input[name="selectedIds"]:checked):hover td {
+    background-color: rgba(13, 110, 253, 0.3) !important;
+}
+
+/* --- STICKY ACTION BAR --- */
+.sticky-action-bar {
+    position: sticky;
+    top: 85px; 
+    z-index: 900; 
+    background: rgba(244, 246, 249, 0.85);
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+}
+
+html.dark-mode .sticky-action-bar {
+    background: rgba(18, 18, 18, 0.85); 
+    border-color: rgba(255,255,255,0.05);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* --- FILTERS --- */
+.filter-box {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    color: #212529;
+    transition: all 0.3s ease;
+}
+.filter-select {
+    background-color: #f8f9fa; 
+    color: #333;
+    border: 1px solid transparent;
+}
+
+html.dark-mode .filter-box {
+    background-color: #1e1e1e;
+    border-color: #444;
+    color: #e0e0e0;
+}
+html.dark-mode .filter-select {
+    background-color: #2b2b2b; 
+    color: #fff;
+    border: 1px solid #444;
+}
+html.dark-mode .filter-select:focus {
+    background-color: #333;
+    color: #fff;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+html.dark-mode .vr {
+    background-color: #555;
+    opacity: 1;
+}
+
+/* --- PROGRESS BAR FIX IN DARK MODE --- */
+html.dark-mode .progress {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
