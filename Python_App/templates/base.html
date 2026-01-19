@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop - Management</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <i class="fa-solid fa-microchip"></i> TechShop
+        </a>
+        <div class="nav-links">
+            <a href="/" class="nav-link nav-dashboard {% if request.endpoint == 'index' %}active{% endif %}">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+
+            <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.1); margin: 0 5px;"></div>
+
+            <a href="/produse" class="nav-link {% if request.endpoint == 'produse' or request.endpoint == 'editeaza_produs' %}active{% endif %}">
+                <i class="fa-solid fa-box-open"></i> Produse
+            </a>
+
+            <a href="/clienti" class="nav-link {% if request.endpoint == 'clienti' or request.endpoint == 'editeaza_client' %}active{% endif %}">
+                <i class="fa-solid fa-users"></i> Clienți
+            </a>
+
+            <a href="/comenzi" class="nav-link {% if request.endpoint == 'comenzi' or request.endpoint == 'editeaza_comanda' %}active{% endif %}">
+                <i class="fa-solid fa-cart-shopping"></i> Comenzi
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {% if category == 'error' %}
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    {% else %}
+                        <i class="fa-solid fa-circle-check"></i>
+                    {% endif %}
+                    {{ message }}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

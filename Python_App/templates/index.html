@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 4rem; padding-top: 2rem;">
+    <h1 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 700;">
+        Bine ai venit la <span style="background: linear-gradient(to right, #6366f1, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">TechShop</span>
+    </h1>
+    <p style="color: #94a3b8; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+        Sistem complet de gestiune pentru magazinul tău IT.
+    </p>
+</div>
+
+<div class="dashboard-grid">
+    
+    <a href="/produse" class="dash-card">
+        <i class="fa-solid fa-box-open dash-icon"></i>
+        <div class="dash-title">Inventar Produse</div>
+        <div class="dash-desc">Administrează stocul, prețurile și catalogul de produse.</div>
+    </a>
+
+    <a href="/clienti" class="dash-card">
+        <i class="fa-solid fa-users dash-icon" style="background: linear-gradient(135deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+        <div class="dash-title">Clienți</div>
+        <div class="dash-desc">Vezi lista de clienți, adaugă contacte noi și gestionează datele.</div>
+    </a>
+
+    <a href="/comenzi" class="dash-card">
+        <i class="fa-solid fa-cart-shopping dash-icon" style="background: linear-gradient(135deg, #f59e0b, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+        <div class="dash-title">Comenzi & Vânzări</div>
+        <div class="dash-desc">Plasează comenzi noi și vezi istoricul tranzacțiilor.</div>
+    </a>
+
+</div>
+{% endblock %}

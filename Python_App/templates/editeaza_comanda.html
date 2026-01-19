@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-pen-to-square"></i> Editează Comanda #{{ comanda.id_comanda }}</h1>
+</div>
+
+<div class="form-box" style="max-width: 700px; margin: 0 auto;">
+    
+    <div style="margin-bottom: 2rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1.5rem;">
+        <h3 style="margin: 0 0 0.5rem 0; color: #fff; font-weight: 600;">Detalii Actuale</h3>
+        <div style="display: flex; flex-direction: column; gap: 5px; color: var(--text-muted); font-size: 0.95rem;">
+            <div><i class="fa-solid fa-box" style="margin-right: 8px; color: var(--primary);"></i> Produs curent: <strong style="color: var(--text-main);">{{ comanda.produs_comandat.denumire }}</strong></div>
+            <div><i class="fa-solid fa-arrow-up-9-1" style="margin-right: 8px; color: var(--secondary);"></i> Cantitate actuală: <strong style="color: var(--text-main);">{{ comanda.cantitate }}</strong></div>
+            <div><i class="fa-solid fa-coins" style="margin-right: 8px; color: var(--success);"></i> Valoare totală: <strong style="color: var(--text-main);">{{ "%.2f"|format(comanda.cantitate * comanda.produs_comandat.pret) }} RON</strong></div>
+        </div>
+    </div>
+
+    <form action="/editeaza-comanda/{{ comanda.id_comanda }}" method="POST">
+        
+        <div class="form-stack">
+            
+            <div class="form-group">
+                <label><i class="fa-solid fa-user"></i> Client</label>
+                <select name="id_client" required>
+                    {% for c in clienti %}
+                    <option value="{{ c.id_client }}" {% if c.id_client == comanda.id_client %}selected{% endif %}>
+                        {{ c.nume }} {{ c.prenume }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-box-open"></i> Produs</label>
+                <select name="id_produs" required>
+                    {% for p in produse %}
+                    <option value="{{ p.id_produs }}" {% if p.id_produs == comanda.id_produs %}selected{% endif %}>
+                        {{ p.denumire }} (Stoc: {{ p.stoc }}) - {{ p.pret }} RON
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-calculator"></i> Cantitate</label>
+                <input type="number" name="cantitate" value="{{ comanda.cantitate }}" min="1" required class="input-short">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-credit-card"></i> Metodă Plată</label>
+                <select name="metoda_plata" required>
+                    <option value="Card" {% if comanda.metoda_plata == 'Card' %}selected{% endif %}>Card Online</option>
+                    <option value="Ramburs" {% if comanda.metoda_plata == 'Ramburs' %}selected{% endif %}>Ramburs (Cash)</option>
+                    <option value="Ordin de Plată" {% if comanda.metoda_plata == 'OP' %}selected{% endif %}>Ordin de Plată (OP)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-circle-info"></i> Status Comandă</label>
+                <select name="status_comanda" required>
+                    <option value="In procesare" {% if comanda.status_comanda == 'In procesare' %}selected{% endif %}>În procesare</option>
+                    <option value="Expediata" {% if comanda.status_comanda == 'Expediata' %}selected{% endif %}>Expediată</option>
+                    <option value="Livrata" {% if comanda.status_comanda == 'Livrata' %}selected{% endif %}>Livrată</option>
+                    <option value="Anulata" {% if comanda.status_comanda == 'Anulata' %}selected{% endif %}>Anulată</option>
+                </select>
+            </div>
+
+            <div style="margin-top: 15px; padding: 12px; background: rgba(99, 102, 241, 0.1); border-radius: 8px; border-left: 3px solid var(--primary); font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-triangle-exclamation" style="color: var(--primary);"></i>
+                <span>Modificarea statusului în "Anulată" va restitui automat stocul. Reactivarea comenzii va scădea stocul din nou.</span>
+            </div>
+
+        </div>
+
+        <div class="form-actions" style="margin-top: 2rem;">
+            <a href="/comenzi" class="btn btn-secondary">
+                <i class="fa-solid fa-xmark"></i> Anulează
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Salvează Modificările
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

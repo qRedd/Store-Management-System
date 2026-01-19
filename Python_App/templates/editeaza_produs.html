@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-pen-to-square"></i> Editează Produs #{{ produs.id_produs }}</h1>
+</div>
+
+<div class="form-box" style="max-width: 800px; margin: 0 auto;">
+    <form action="/editeaza-produs/{{ produs.id_produs }}" method="POST">
+        <div class="form-grid-3">
+            
+            <div class="form-group col-full">
+                <label><i class="fa-solid fa-tag"></i> Denumire</label>
+                <input type="text" name="denumire" value="{{ produs.denumire }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label><i class="fa-solid fa-layer-group"></i> Categorie</label>
+                <input list="cats" name="categorie" value="{{ produs.categorie }}" required>
+                <datalist id="cats">
+                    <option value="Laptop">
+                    <option value="Periferice">
+                    <option value="Componente">
+                    <option value="Software">
+                    <option value="Monitoare">
+                </datalist>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-money-bill-wave"></i> Preț</label>
+                <input type="number" name="pret" step="0.01" min="0" value="{{ produs.pret }}" required>
+            </div>
+
+            <div class="form-group">
+                <label><i class="fa-solid fa-boxes-stacked"></i> Stoc</label>
+                <input type="number" name="stoc" min="0" value="{{ produs.stoc }}" required>
+            </div>
+
+            <div class="form-group col-full">
+                <label><i class="fa-solid fa-align-left"></i> Descriere</label>
+                <input type="text" name="descriere" value="{{ produs.descriere }}">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="/produse" class="btn btn-secondary">
+                <i class="fa-solid fa-xmark"></i> Anulează
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Salvează Modificările
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

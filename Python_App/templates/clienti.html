@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-users"></i> Baza de Date Clienți</h1>
+</div>
+
+<div class="form-box">
+    <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">
+        <div style="background: rgba(16, 185, 129, 0.2); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--success);">
+            <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <h2 style="margin: 0; font-size: 1.3rem;">Înregistrare Client Nou</h2>
+    </div>
+
+    <form action="/clienti" method="POST">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Nume</label>
+                <input type="text" name="nume" placeholder="Ex: Popescu" required>
+            </div>
+            <div class="form-group">
+                <label>Prenume</label>
+                <input type="text" name="prenume" placeholder="Ex: Andrei" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="client@exemplu.com" required>
+            </div>
+            <div class="form-group">
+                <label>Telefon</label>
+                <input type="text" name="telefon" placeholder="Ex: 07xx xxx xxx" required>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label>Adresă de Livrare</label>
+                <input type="text" name="adresa" placeholder="Ex: Str. Libertății Nr. 10, Bl. A2, Sc. 1, București..." required>
+            </div>
+            <div class="form-group" style="justify-content: flex-end; grid-column: span 2;">
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-check"></i> Adaugă Client
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<form action="/sterge-clienti-multipli" method="POST" id="form-bulk-delete">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; margin-top: 2rem;">
+        <h3 style="margin: 0; color: var(--text-muted); font-weight: 500;">Clienți Activi</h3>
+        <button type="button" onclick="confirmBulkDelete()" class="btn btn-danger" id="btn-delete-selected" 
+                style="visibility: hidden; opacity: 0; transition: all 0.3s ease; transform: translateY(-10px); padding: 0.6rem 1.2rem; font-size: 0.85rem;">
+            <i class="fa-solid fa-trash"></i> Șterge Selectate
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 50px;"><input type="checkbox" id="select-all" onclick="toggleAll(this)"></th>
+                    <th style="width: 60px;">ID</th>
+                    <th><i class="fa-solid fa-user"></i> Client</th>
+                    <th><i class="fa-solid fa-address-book"></i> Contact</th>
+                    <th><i class="fa-solid fa-location-dot"></i> Adresă</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in clienti %}
+                <tr>
+                    <td><input type="checkbox" name="selected_ids" value="{{ c.id_client }}" class="row-checkbox" onclick="toggleDeleteButton()"></td>
+                    <td style="color: var(--text-muted);">#{{ c.id_client }}</td>
+                    <td>
+                        <div style="font-weight: 600; font-size: 1.05rem;">{{ c.nume }} {{ c.prenume }}</div>
+                    </td>
+                    <td>
+                        <div style="font-size: 0.9rem; color: #fff;">{{ c.email }}</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">
+                            <i class="fa-solid fa-phone" style="font-size: 0.75rem; margin-right: 4px;"></i> {{ c.telefon }}
+                        </div>
+                    </td>
+                    <td style="color: var(--text-muted); font-size: 0.9rem;">{{ c.adresa }}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="/editeaza-client/{{ c.id_client }}" class="btn-icon btn-edit" title="Editează">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div id="floating-bar" class="floating-action-bar">
+        <div class="selection-info"><span id="selection-count" class="selection-count">0</span> selectate</div>
+        <button type="button" onclick="confirmBulkDelete()" class="btn btn-danger">Șterge</button>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header"><h1 class="page-title"><i class="fa-solid fa-cart-shopping"></i> Comenzi</h1></div>
+
+<div class="form-box">
+    <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">
+        <div style="background: rgba(99, 102, 241, 0.2); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+            <i class="fa-solid fa-plus"></i>
+        </div>
+        <h2 style="margin: 0; font-size: 1.3rem;">Creează Comandă Nouă</h2>
+    </div>
+
+    <form action="/comenzi" method="POST" onsubmit="return validateForm()">
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                
+                <div class="form-group" style="flex: 1; min-width: 250px;">
+                    <label><i class="fa-solid fa-user"></i> Caută Client</label>
+                    
+                    <input list="lista_clienti" id="input_client" placeholder="Scrie nume, telefon sau email..." class="search-input" required autocomplete="off">
+                    
+                    <input type="hidden" name="id_client" id="hidden_id_client">
+
+                    <datalist id="lista_clienti">
+                        {% for c in clienti %}
+                            <option data-id="{{ c.id_client }}" value="{{ c.nume }} {{ c.prenume }} ({{ c.telefon }})"></option>
+                        {% endfor %}
+                    </datalist>
+                </div>
+                
+                <div class="form-group" style="flex: 2; min-width: 300px;">
+                    <label><i class="fa-solid fa-box-open"></i> Caută Produs</label>
+                    
+                    <input list="lista_produse" id="input_produs" placeholder="Scrie denumirea produsului..." class="search-input" required autocomplete="off">
+                    
+                    <input type="hidden" name="id_produs" id="hidden_id_produs">
+
+                    <datalist id="lista_produse">
+                        {% for p in produse %}
+                            <option data-id="{{ p.id_produs }}" value="{{ p.denumire }} | Stoc: {{ p.stoc }} | Preț: {{ p.pret }} RON"></option>
+                        {% endfor %}
+                    </datalist>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: flex-end;">
+                <div class="form-group" style="flex: 1; min-width: 200px;">
+                    <label><i class="fa-solid fa-wallet"></i> Metodă Plată</label>
+                    <select name="metoda_plata" required style="width: 100%;">
+                        <option value="" disabled selected hidden>Selectează metoda...</option>
+                        <option value="Card">Card Online</option>
+                        <option value="Ramburs">Ramburs (Cash)</option>
+                        <option value="Ordin de Plată">Ordin de Plată (OP)</option> 
+                    </select>
+                </div>
+
+                <div class="form-group" style="width: 120px;"> 
+                    <label><i class="fa-solid fa-calculator"></i> Cantitate</label>
+                    <input type="number" name="cantitate" value="1" min="1" required style="text-align: center;">
+                </div>
+
+                <div class="form-group" style="margin-left: auto;">
+                    <button type="submit" class="btn btn-primary" style="height: 46px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-paper-plane"></i> Plasează Comanda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div style="margin-top: 3rem;">
+    
+    <div style="background: rgba(30, 41, 59, 0.4); padding: 1.5rem; border-radius: 15px; border: 1px solid var(--card-border); margin-bottom: 1rem;">
+        <form action="/comenzi" method="GET" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; align-items: end;">
+            
+            <div class="form-group" style="margin-bottom: 0;">
+                <label style="font-size: 0.85rem; margin-bottom: 6px; color: var(--text-muted);">
+                    <i class="fa-solid fa-magnifying-glass"></i> Caută în Istoric
+                </label>
+                <input type="text" name="search" placeholder="Nume sau Prenume..." 
+                       value="{{ request.args.get('search', '') }}"
+                       style="padding: 0.7rem; font-size: 0.9rem; background: rgba(15, 23, 42, 0.6);">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label style="font-size: 0.85rem; margin-bottom: 6px; color: var(--text-muted);">
+                    <i class="fa-solid fa-filter"></i> Status Comandă
+                </label>
+                <select name="status" style="padding: 0.7rem; font-size: 0.9rem; background: rgba(15, 23, 42, 0.6);">
+                    <option value="all">Toate Statusurile</option>
+                    {% set statuses = ['In procesare', 'Expediata', 'Livrata', 'Anulata'] %}
+                    {% for s in statuses %}
+                        <option value="{{ s }}" {% if request.args.get('status') == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label style="font-size: 0.85rem; margin-bottom: 6px; color: var(--text-muted);">
+                    <i class="fa-solid fa-arrow-down-wide-short"></i> Ordonează după
+                </label>
+                <select name="sort" style="padding: 0.7rem; font-size: 0.9rem; background: rgba(15, 23, 42, 0.6);">
+                    <option value="newest" {% if request.args.get('sort') == 'newest' %}selected{% endif %}>Cele mai noi (Implicit)</option>
+                    <option value="oldest" {% if request.args.get('sort') == 'oldest' %}selected{% endif %}>Cele mai vechi</option>
+                    <option value="amount_desc" {% if request.args.get('sort') == 'amount_desc' %}selected{% endif %}>Valoare (Mare -> Mic)</option>
+                    <option value="client_az" {% if request.args.get('sort') == 'client_az' %}selected{% endif %}>Client (A-Z)</option>
+                    <option value="client_za" {% if request.args.get('sort') == 'client_za' %}selected{% endif %}>Client (Z-A)</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary" style="flex: 2; height: 45px; justify-content: center;">
+                    Aplică
+                </button>
+                {% if request.args %}
+                    <a href="/comenzi" class="btn btn-secondary" style="flex: 1; height: 45px; justify-content: center; background: rgba(239, 68, 68, 0.1); color: var(--danger); border-color: rgba(239, 68, 68, 0.3);" title="Resetează Filtrele">
+                        <i class="fa-solid fa-xmark"></i>
+                    </a>
+                {% endif %}
+            </div>
+
+        </form>
+    </div>
+
+    <form action="/sterge-comenzi-multiple" method="POST" id="form-bulk-delete">
+        
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 10px; height: 40px;">
+            <button type="button" onclick="confirmBulkDelete()" class="btn btn-danger" id="btn-delete-selected" 
+                    style="visibility: hidden; opacity: 0; transition: all 0.3s ease; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                <i class="fa-solid fa-trash"></i> Șterge Selectate
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 40px;"><input type="checkbox" id="select-all" onclick="toggleAll(this)"></th>
+                        <th style="width: 60px;">ID</th>
+                        <th><i class="fa-solid fa-calendar-days"></i> Data</th> 
+                        <th><i class="fa-solid fa-user"></i> Client</th>
+                        <th><i class="fa-solid fa-box"></i> Detalii</th>
+                        <th><i class="fa-solid fa-info-circle"></i> Status</th>
+                        <th><i class="fa-solid fa-coins"></i> Total</th>
+                        <th>Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if comenzi|length == 0 %}
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                                <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"><i class="fa-solid fa-magnifying-glass"></i></div>
+                                <div style="font-size: 1.2rem;">Nu am găsit rezultate.</div>
+                                <small>Încearcă să modifici termenii căutării sau filtrele.</small>
+                            </td>
+                        </tr>
+                    {% else %}
+                        {% for c in comenzi %}
+                        <tr>
+                            <td><input type="checkbox" name="selected_ids" value="{{ c.id_comanda }}" class="row-checkbox" onclick="toggleDeleteButton()"></td>
+                            <td style="color: var(--text-muted);">#{{ c.id_comanda }}</td>
+                            <td>
+                                <div style="font-weight: 500;">{{ c.data_plasarii.strftime('%d.%m.%Y') }}</div>
+                                <small style="color: var(--text-muted);">{{ c.data_plasarii.strftime('%H:%M') }}</small>
+                            </td>
+                            <td>
+                                <strong>{{ c.client_comanda.nume }} {{ c.client_comanda.prenume }}</strong><br>
+                                <small style="color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
+                                    <i class="fa-solid fa-truck" style="font-size: 0.7rem;"></i> {{ c.client_comanda.adresa }}
+                                </small>
+                            </td>
+                            <td>
+                                {{ c.produs_comandat.denumire }} <span style="color: var(--text-muted);">x {{ c.cantitate }}</span><br>
+                                <small style="background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px;">
+                                    {{ c.metoda_plata }}
+                                </small>
+                            </td>
+                            <td><span class="badge">{{ c.status_comanda }}</span></td>
+                            <td style="color: var(--success); font-weight: bold; white-space: nowrap;">{{ "%.2f"|format(c.cantitate * c.produs_comandat.pret) }} RON</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="/editeaza-comanda/{{ c.id_comanda }}" class="btn-icon btn-edit" title="Editează">
+                                        <i class="fa-solid fa-pen"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="floating-bar" class="floating-action-bar">
+            <div class="selection-info"><span id="selection-count" class="selection-count">0</span> selectate</div>
+            <button type="button" onclick="confirmBulkDelete()" class="btn btn-danger">Șterge</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function setupAutocomplete(inputId, datalistId, hiddenId) {
+        const input = document.getElementById(inputId);
+        const hidden = document.getElementById(hiddenId);
+        const datalist = document.getElementById(datalistId);
+
+        input.addEventListener('input', function() {
+            const val = this.value;
+            const options = datalist.options;
+            
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].value === val) {
+                    hidden.value = options[i].getAttribute('data-id');
+                    return;
+                }
+            }
+            hidden.value = ""; 
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        setupAutocomplete('input_client', 'lista_clienti', 'hidden_id_client');
+        setupAutocomplete('input_produs', 'lista_produse', 'hidden_id_produs');
+    });
+
+    function validateForm() {
+        const clientId = document.getElementById('hidden_id_client').value;
+        const productId = document.getElementById('hidden_id_produs').value;
+
+        if (!clientId) {
+            alert("Te rog selectează un client valid din listă!");
+            document.getElementById('input_client').focus();
+            return false;
+        }
+        if (!productId) {
+            alert("Te rog selectează un produs valid din listă!");
+            document.getElementById('input_produs').focus();
+            return false;
+        }
+        return true;
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-boxes-stacked"></i> Inventar Produse</h1>
+</div>
+
+<div class="form-box">
+    <div style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px;">
+        <div style="background: rgba(16, 185, 129, 0.2); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--success);">
+            <i class="fa-solid fa-box"></i>
+        </div>
+        <h2 style="margin: 0; font-size: 1.3rem;">Adaugă Produs Nou</h2>
+    </div>
+
+    <form action="/produse" method="POST">
+        <div class="form-grid-3">
+            <div class="form-group col-full"> 
+                <label>Denumire Produs</label>
+                <input type="text" name="denumire" placeholder="Ex: Laptop Gaming Lenovo Legion 5..." required>
+            </div>
+            
+            <div class="form-group">
+                <label>Categorie</label>
+                <input list="categorii_sugestii" name="categorie" placeholder="Ex: Laptop" required>
+                <datalist id="categorii_sugestii">
+                    <option value="Laptop">
+                    <option value="Periferice">
+                    <option value="Componente">
+                    <option value="Software">
+                    <option value="Monitoare">
+                </datalist>
+            </div>
+
+            <div class="form-group">
+                <label>Preț (RON)</label>
+                <input type="number" name="pret" step="0.01" min="0" placeholder="0.00" required>
+            </div>
+
+            <div class="form-group">
+                <label>Stoc</label>
+                <input type="number" name="stoc" min="0" placeholder="0" required>
+            </div>
+
+            <div class="form-group col-full">
+                <label>Descriere</label>
+                <input type="text" name="descriere" placeholder="Ex: Procesor i7, 16GB RAM, 512GB SSD, Gri...">
+            </div>
+
+            <div class="form-group col-full" style="justify-content: flex-end; display: flex;">
+                <button type="submit" class="btn btn-success">
+                    <i class="fa-solid fa-save"></i> Salvează Produsul
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<form action="/sterge-produse-multiple" method="POST" id="form-bulk-delete">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; margin-top: 2rem;">
+        <h3 style="margin: 0; color: var(--text-muted); font-weight: 500;">Listă Articole</h3>
+        <button type="button" onclick="confirmBulkDelete()" class="btn btn-danger" id="btn-delete-selected" 
+                style="visibility: hidden; opacity: 0; transition: all 0.3s ease; transform: translateY(-10px); padding: 0.6rem 1.2rem; font-size: 0.85rem;">
+            <i class="fa-solid fa-trash"></i> Șterge Selectate
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 50px;"><input type="checkbox" id="select-all" onclick="toggleAll(this)"></th>
+                    <th style="width: 60px;">ID</th>
+                    <th><i class="fa-solid fa-tag"></i> Produs</th>
+                    <th><i class="fa-solid fa-money-bill-wave"></i> Preț</th>
+                    <th><i class="fa-solid fa-cubes"></i> Stoc</th>
+                    <th>Acțiuni</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produse %}
+                <tr>
+                    <td><input type="checkbox" name="selected_ids" value="{{ p.id_produs }}" class="row-checkbox" onclick="toggleDeleteButton()"></td>
+                    <td style="color: var(--text-muted);">#{{ p.id_produs }}</td>
+                    <td>
+                        <div class="product-cell">
+                            <div class="category-icon">
+                                {% if 'Laptop' in p.categorie %}<i class="fa-solid fa-laptop"></i>
+                                {% elif 'Periferice' in p.categorie %}<i class="fa-solid fa-keyboard"></i>
+                                {% else %}<i class="fa-solid fa-box"></i>{% endif %}
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #fff;">{{ p.denumire }}</div>
+                                <small style="color: var(--text-muted);">{{ p.categorie }} | {{ p.descriere }}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="color: var(--success); font-weight: 600;">{{ "%.2f"|format(p.pret) }} RON</td>
+                    <td><span class="badge">{{ p.stoc }} buc</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="/editeaza-produs/{{ p.id_produs }}" class="btn-icon btn-edit" title="Editează">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div id="floating-bar" class="floating-action-bar">
+        <div class="selection-info"><span id="selection-count" class="selection-count">0</span> selectate</div>
+        <button type="button" onclick="confirmBulkDelete()" class="btn btn-danger">Șterge</button>
+    </div>
+</form>
+{% endblock %}

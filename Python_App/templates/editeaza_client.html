@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title"><i class="fa-solid fa-user-pen"></i> Editează Client #{{ client.id_client }}</h1>
+</div>
+
+<div class="form-box" style="max-width: 800px; margin: 0 auto;">
+    <form action="/editeaza-client/{{ client.id_client }}" method="POST">
+        <div class="form-grid">
+            <div class="form-group">
+                <label><i class="fa-solid fa-user"></i> Nume</label>
+                <input type="text" name="nume" value="{{ client.nume }}" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fa-solid fa-user"></i> Prenume</label>
+                <input type="text" name="prenume" value="{{ client.prenume }}" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fa-solid fa-envelope"></i> Email</label>
+                <input type="email" name="email" value="{{ client.email }}" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fa-solid fa-phone"></i> Telefon</label>
+                <input type="text" name="telefon" value="{{ client.telefon }}" required>
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+                <label><i class="fa-solid fa-location-dot"></i> Adresă</label>
+                <input type="text" name="adresa" value="{{ client.adresa }}" required>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="/clienti" class="btn btn-secondary">
+                <i class="fa-solid fa-xmark"></i> Anulează
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Salvează Modificările
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
