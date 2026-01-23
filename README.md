@@ -24,9 +24,9 @@ Composed of three primary entities with strict referential integrity:
 ## ☕ Java Interface (JSP & JDBC)
 Developed using a classic enterprise approach, focusing on low-level database control and server-side rendering.
 
-![Java Dashboard](screenshots/java_dashboard.png)
+![Java Dashboard](Screenshots/java_dashboard.png)
 
-![Orders Page](screenshots/orders_python.png)
+![Orders Page](Screenshots/orders_java.png)
 
 * **Technology Stack:** JSP, JDBC, Apache Tomcat v11, Bootstrap 5, Vanilla JS.
 * **Key Logic:**
@@ -40,9 +40,9 @@ Developed using a classic enterprise approach, focusing on low-level database co
 ## 🐍 Python Interface (Flask & SQLAlchemy)
 A modern implementation focused on modularity and high-level abstraction through an ORM.
 
-![Python Dashboard](screenshots/python_dashboard.png)
+![Python Dashboard](Screenshots/python_dashboard.png)
 
-![Orders Page](screenshots/orders_java.png)
+![Orders Page](Screenshots/orders_python.png)
 
 * **Technology Stack:** Flask, SQLAlchemy (ORM), Jinja2, Glassmorphism CSS.
 * **Key Logic:**
